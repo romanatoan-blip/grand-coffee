@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Coffee — три визуальные концепции</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E9EAE6;color:#16181A;font-family:"Onest",system-ui,sans-serif;padding:40px 32px 80px}
+  header{max-width:1240px;margin:0 auto 36px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  header p{max-width:760px;color:#55595D;margin-top:10px;line-height:1.5}
+  .c{max-width:1240px;margin:0 auto 56px;display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+  .c h2{font-size:26px;font-weight:700;letter-spacing:-.02em}
+  .c .tag{display:inline-block;font-size:13px;font-weight:600;color:#55595D;margin-bottom:6px}
+  .c p{color:#3E4246;line-height:1.5;margin-top:10px;font-size:15px}
+  .c ul{margin:12px 0 0 18px;color:#3E4246;font-size:14px;line-height:1.55}
+  .c a{color:#0072BC}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .shots figure{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{font-size:13px;color:#55595D;padding:8px 12px}
+  @media (max-width:900px){.c{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Grand Coffee · Telegram Mini App — три концепции</h1>
+  <p>Одинаковые напитки, цены и сценарий во всех вариантах: «Как обычно» — флэт уайт на овсяном; карточка — капучино M, овсяное, ванильный сироп = 430 ₽; корзина — три напитка на 1 150 ₽. Экраны 390 × 844 с шапкой Telegram. Фото — собственные 3D-рендеры (демо). Данные — демонстрационные.</p>
+</header>
+
+<section class="c">
+  <div><span class="tag">A</span><h2>«Табло»</h2>
+    <p>Кофейня как станция по пути к «Багратионовской». Главная валюта — время: крупное «Заберёте в 8:42», плотный список-расписание, один сигнальный голубой.</p>
+    <ul><li>Onest + Martian Mono (цифры)</li><li>Высокая плотность, быстрый выбор</li><li><a href="A-tablo/index.html?s=home">Открыть прототип</a></li></ul></div>
+  <div class="shots">
+    <figure><img src="A-tablo/home.png" alt=""><figcaption>Главная / каталог</figcaption></figure>
+    <figure><img src="A-tablo/card.png" alt=""><figcaption>Карточка напитка</figcaption></figure>
+    <figure><img src="A-tablo/cart.png" alt=""><figcaption>Корзина</figcaption></figure>
+  </div>
+</section>
+
+<section class="c">
+  <div><span class="tag">B</span><h2>«Сталинка»</h2>
+    <p>Дом 1940 года. Каждый напиток — портрет в арочном окне на собственном глубоком цветовом поле. «Grand» — через масштаб, симметрию и цвет.</p>
+    <ul><li>Playfair + Golos Text</li><li>Низкая плотность, аппетит и эмоция</li><li><a href="B-stalinka/index.html?s=home">Открыть прототип</a></li></ul></div>
+  <div class="shots">
+    <figure><img src="B-stalinka/home.png" alt=""><figcaption>Главная / каталог</figcaption></figure>
+    <figure><img src="B-stalinka/card.png" alt=""><figcaption>Карточка напитка</figcaption></figure>
+    <figure><img src="B-stalinka/cart.png" alt=""><figcaption>Корзина</figcaption></figure>
+  </div>
+</section>
+
+<section class="c">
+  <div><span class="tag">C</span><h2>«Фили»</h2>
+    <p>Кофе с собой — это прогулка в парке. Фон живёт светом дня, напиток — крупный предмет на сцене, стакан растёт при выборе объёма, корзина — «поднос».</p>
+    <ul><li>Unbounded + Manrope</li><li>Средняя плотность, игривый характер</li><li><a href="C-fili/index.html?s=home">Открыть прототип</a></li></ul></div>
+  <div class="shots">
+    <figure><img src="C-fili/home.png" alt=""><figcaption>Главная / каталог</figcaption></figure>
+    <figure><img src="C-fili/card.png" alt=""><figcaption>Карточка напитка</figcaption></figure>
+    <figure><img src="C-fili/cart.png" alt=""><figcaption>Корзина</figcaption></figure>
+  </div>
+</section>
+</body>
+</html>

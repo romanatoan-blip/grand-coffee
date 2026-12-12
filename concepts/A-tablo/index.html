@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Coffee — Концепция A «Табло»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{
+  --bg:#F2F3F0; --plate:#E3E5E1; --ink:#15181B; --ink2:#5E646A; --ink3:#8C9196; --line:#D6D9D4;
+  --signal:#0072BC; --signal-soft:#E3F0F8; --ok:#1C9A55;
+  --sans:"Onest",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{width:100%;min-height:100vh;font-size:15px;line-height:1.4}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;font-stretch:87.5%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:active{transform:scale(.97)}
+.screen{display:none;min-height:calc(100vh - 103px);position:relative}
+.screen.on{display:block}
+.pad{padding:0 20px}
+
+/* ---------- HOME ---------- */
+.board{display:grid;grid-template-columns:1fr auto;align-items:end;padding:14px 20px 18px;border-bottom:1px solid var(--line)}
+.board .lbl{font-size:15px;color:var(--ink2);font-weight:500}
+.board .t{font-family:var(--mono);font-stretch:87.5%;font-weight:500;font-size:60px;line-height:.95;letter-spacing:-.04em;color:var(--signal);margin-top:6px}
+.board .meta{text-align:right;font-size:13px;color:var(--ink2);line-height:1.5;padding-bottom:4px}
+.board .meta b{color:var(--ink);font-weight:600}
+.usual{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.thumb{width:56px;height:56px;background:var(--plate);overflow:hidden;position:relative;border-radius:2px}
+.thumb img{position:absolute;left:50%;top:52%;width:150%;transform:translate(-50%,-50%)}
+.usual .n{font-weight:600;font-size:16px}
+.usual .s{font-size:13px;color:var(--ink2)}
+.btn-repeat{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:20px;font-weight:600;font-size:14px}
+.tabs{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.tabs span{padding:16px 0 13px;font-size:15px;font-weight:500;color:var(--ink3);border-bottom:2px solid transparent}
+.tabs span.on{color:var(--ink);border-color:var(--ink)}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+.row .thumb{width:72px;height:72px}
+.row .n{font-weight:600;font-size:17px;letter-spacing:-.01em}
+.row > div{min-width:0}
+.row .d{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .p{font-size:13px;color:var(--ink);margin-top:6px}
+.row .p em{font-style:normal;color:var(--ink3);font-family:var(--sans);font-size:13px}
+.add{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.row.off .n,.row.off .p{color:var(--ink3)}.row.off img{opacity:.45;filter:grayscale(1)}
+.tag{display:inline-block;font-size:12px;font-weight:500;color:var(--ink2);background:var(--plate);padding:2px 7px;border-radius:2px;margin-left:6px;vertical-align:2px}
+.cartbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:60px;background:var(--ink);color:#fff;border-radius:6px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:0 18px}
+.cartbar .c{font-weight:600}.cartbar .tm{font-size:13px;color:#9AD0F2}
+.cartbar .sum{font-family:var(--mono);font-stretch:87.5%;font-weight:500}
+
+/* ---------- CARD (sheet) ---------- */
+.dim{position:fixed;inset:0;background:rgba(21,24,27,.42)}
+.sheet{position:fixed;left:0;right:0;bottom:0;top:118px;background:var(--bg);border-radius:12px 12px 0 0;overflow:hidden;display:flex;flex-direction:column}
+.grab{width:36px;height:5px;border-radius:3px;background:#C5C9C4;margin:8px auto 0;position:absolute;left:0;right:0;z-index:2}
+.sheet .scroll{flex:1;overflow:hidden}
+.stage{height:250px;background:var(--plate);position:relative;overflow:hidden}
+.stage img{position:absolute;left:50%;bottom:-24px;height:310px;transform:translateX(-50%)}
+.stage .x{position:absolute;right:14px;top:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center}
+.ttl{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:18px 20px 4px}
+.ttl h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.ttl .pr{font-family:var(--mono);font-stretch:87.5%;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.sub{padding:0 20px 14px;color:var(--ink2);font-size:14px}
+.grp{padding:14px 20px 4px;border-top:1px solid var(--line)}
+.grp h3{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:10px;display:flex;justify-content:space-between}
+.grp h3 span{font-weight:500;color:var(--ink3)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{height:58px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border-right:1.5px solid var(--ink)}
+.seg button:last-child{border-right:0}
+.seg b{font-size:16px;font-weight:700}.seg i{font-style:normal;font-family:var(--mono);font-stretch:87.5%;font-size:12px;color:var(--ink2)}
+.seg .on{background:var(--ink);color:#fff}.seg .on i{color:#B9C0C6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{height:52px;border:1.5px solid var(--line);border-radius:4px;display:flex;flex-direction:column;justify-content:center;padding:0 10px;text-align:left}
+.cell b{font-size:14px;font-weight:600}.cell i{font-style:normal;font-family:var(--mono);font-stretch:87.5%;font-size:11.5px;color:var(--ink2)}
+.cell.on{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
+.chk{display:grid;grid-template-columns:1fr auto 24px;gap:12px;align-items:center;height:48px;border-bottom:1px solid var(--line)}
+.chk:last-child{border-bottom:0}
+.chk i{font-style:normal;font-family:var(--mono);font-stretch:87.5%;font-size:12.5px;color:var(--ink2)}
+.box{width:22px;height:22px;border:1.5px solid #AEB3B0;border-radius:3px;display:grid;place-items:center}
+.box.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.buy{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:12px 12px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.step{display:grid;grid-template-columns:44px 28px 44px;align-items:center;height:56px;border:1.5px solid var(--line);border-radius:6px}
+.step button{height:100%;display:grid;place-items:center}
+.step span{text-align:center;font-family:var(--mono);font-stretch:87.5%;font-weight:500}
+.primary{height:56px;border-radius:6px;background:var(--signal);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-weight:600;font-size:16px}
+.primary .mono{font-weight:500}
+
+/* ---------- CART ---------- */
+.head{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 12px}
+.head h1{font-size:30px;font-weight:700;letter-spacing:-.025em}
+.head span{font-size:14px;color:var(--ink2)}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:12px 20px;border-top:1px solid var(--line);align-items:center}
+.item .thumb{width:64px;height:64px}
+.item .n{font-weight:600;font-size:16px}.item .o{font-size:13px;color:var(--ink2)}
+.item .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.item .rt .mono{font-size:14px;font-weight:500}
+.mini{display:grid;grid-template-columns:30px 22px 30px;align-items:center;height:32px;border:1.5px solid var(--line);border-radius:16px}
+.mini button{display:grid;place-items:center;height:100%}.mini span{text-align:center;font-family:var(--mono);font-stretch:87.5%;font-size:12.5px}
+.sect{padding:18px 20px 10px;border-top:1px solid var(--line)}
+.sect h3{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:12px}
+.slots{display:flex;gap:0;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.slot{flex:1;height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid var(--line)}
+.slot:last-child{border-right:0}
+.slot b{font-family:var(--mono);font-stretch:87.5%;font-weight:500;font-size:17px;letter-spacing:-.02em}
+.slot i{font-style:normal;font-size:11px;color:var(--ink2)}
+.slot.on{background:var(--signal);color:#fff}.slot.on i{color:#CFE6F5}
+.slot.full{color:var(--ink3)}.slot.full b{text-decoration:line-through}
+.info{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:14px 20px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.info b{color:var(--ink);font-weight:600;display:block}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;border-top:1px solid var(--line)}
+.total span{font-size:16px;font-weight:600}.total .mono{font-size:26px;font-weight:500;letter-spacing:-.03em}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 12px max(12px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.cta .primary{width:100%}
+</style>
+</head>
+<body>
+<section class="screen" id="home"></section>
+<section class="screen" id="card"></section>
+<section class="screen" id="cart"></section>
+<script src="../shared/data.js"></script>
+<script src="../shared/icons.js"></script>
+<script src="../shared/tg.js"></script>
+<script>
+const P = Object.fromEntries(GC.products.map(p=>[p.id,p]));
+const from = p => Math.min(...p.sizes.map(s=>s[2]));
+const thumb = id => `<div class="thumb"><img src="${img(id)}" alt=""></div>`;
+
+// HOME
+document.getElementById('home').innerHTML = `
+  <div class="board">
+    <div><div class="lbl">Заберёте в</div><div class="t">${GC.nextSlot}</div></div>
+    <div class="meta"><b>2 заказа</b> перед вами<br>Б. Филёвская, 19/18</div>
+  </div>
+  <div class="usual">
+    ${thumb('flat-white')}
+    <div><div class="n">Как обычно</div><div class="s">${GC.usual.line} · <span class="mono">${rub(GC.usual.total)}</span></div></div>
+    <button class="btn-repeat">${icon('repeat',18,2)}Повторить</button>
+  </div>
+  <div class="tabs">${GC.categories.map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div>
+  ${['cappuccino','flat-white','latte','americano','espresso','raf'].map(id=>{const p=P[id];const off=id==='raf';return `
+  <div class="row${off?' off':''}">${thumb(id)}
+    <div><div class="n">${p.name}${off?'<span class="tag">закончился</span>':''}</div><div class="d">${p.desc}</div>
+    <div class="p mono">${p.sizes.length>1?'<em>от </em>':''}${rub(from(p))}</div></div>
+    <button class="add" ${off?'disabled':''}>${icon('plus',20,2)}</button>
+  </div>`}).join('')}
+  <div style="height:90px"></div>
+  <div class="cartbar"><span class="c">3 напитка</span><span class="tm mono">к ${GC.nextSlot}</span><span class="sum">${rub(GC.cartTotal)}</span></div>`;
+
+// CARD
+const c = P.cappuccino;
+document.getElementById('card').innerHTML = `
+  <div class="dim"></div>
+  <div class="sheet"><div class="grab"></div>
+   <div class="scroll">
+    <div class="stage"><img src="${img('cappuccino')}" alt="Капучино"><button class="x">${icon('close',18,2)}</button></div>
+    <div class="ttl"><h1>${c.name}</h1><div class="pr" data-roll>${rub(GC.card.total)}</div></div>
+    <p class="sub">${c.desc}. Готовим за 4 минуты.</p>
+    <div class="grp"><h3>Объём</h3>
+      <div class="seg">${c.sizes.map(s=>`<button class="${s[0]==='M'?'on':''}"><b>${s[0]} · ${s[1]} мл</b><i>${rub(s[2])}</i></button>`).join('')}</div>
+    </div>
+    <div class="grp"><h3>Молоко <span>овсяное +70 ₽</span></h3>
+      <div class="grid3">${GC.milk.slice(0,3).map(m=>`<button class="cell ${m[0]==='Овсяное'?'on':''}"><b>${m[0]}</b><i>${m[1]?'+'+m[1]+' ₽':'включено'}</i></button>`).join('')}</div>
+    </div>
+    <div class="grp"><h3>Добавки</h3>
+      ${GC.extras.slice(0,3).map(e=>`<div class="chk"><span>${e[0]}</span><i>+${e[1]} ₽</i><span class="box ${e[0]==='Ванильный сироп'?'on':''}">${e[0]==='Ванильный сироп'?icon('check',16,2.4):''}</span></div>`).join('')}
+    </div>
+   </div>
+   <div class="buy">
+     <div class="step"><button>${icon('minus',18,2)}</button><span>1</span><button>${icon('plus',18,2)}</button></div>
+     <button class="primary"><span>В корзину</span><span class="mono">${rub(GC.card.total)}</span></button>
+   </div>
+  </div>`;
+
+// CART
+document.getElementById('cart').innerHTML = `
+  <div class="head"><h1>Заказ</h1><span>3 напитка</span></div>
+  ${GC.cart.map(it=>`<div class="item">${thumb(it.id)}<div><div class="n">${it.name}</div><div class="o">${it.opts}</div></div>
+    <div class="rt"><span class="mono">${rub(it.price)}</span><div class="mini"><button>${icon('minus',14,2)}</button><span>1</span><button>${icon('plus',14,2)}</button></div></div></div>`).join('')}
+  <div class="sect"><h3>Время получения</h3>
+    <div class="slots">${GC.slots.slice(0,5).map((t,i)=>`<button class="slot ${i===0?'on':''} ${i===2?'full':''}"><b>${t}</b><i>${i===0?'скорее':i===2?'занято':'+'+(i*5-2+5)+' мин'}</i></button>`).join('')}</div>
+  </div>
+  <div class="info">${icon('wallet',22)}<div><b>Оплата при получении</b>Картой или наличными на кассе</div></div>
+  <div class="info">${icon('note',22)}<div><b>Комментарий бариста</b>Например, «без крышки»</div></div>
+  <div class="total"><span>Итого</span><span class="mono">${rub(GC.cartTotal)}</span></div>
+  <div style="height:90px"></div>
+  <div class="cta"><button class="primary"><span>Отправить заказ</span><span class="mono">к ${GC.nextSlot}</span></button></div>`;
+
+tgChrome({bg:'#F2F3F0', fg:'#15181B'});
+const show = () => { const h=new URLSearchParams(location.search).get('s')||(location.hash||'#home').slice(1); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===h || (h==='card' && s.id==='home'))); };
+addEventListener('hashchange',show); show();
+</script>
+</body>
+</html>
