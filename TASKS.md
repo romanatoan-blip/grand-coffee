@@ -8,10 +8,10 @@
 - [x] 5. Продукт и потоки → PRODUCT.md, USER_FLOWS.md
 - [x] 6. Продуктовые рендеры (Blender Cycles) → assets/photos/drinks
 - [x] 7. Арт-дирекция, 3 направления → ART_DIRECTION.md
-- [ ] 8. Девять экранов концепций → concepts/{A-tablo,B-stalinka,C-fili}
-- [ ] 9. Анти-шаблонная проверка
-- [ ] 10. Независимое ревью → DESIGN_REVIEW.md
-- [ ] 11. Презентация заказчику, ожидание выбора
+- [x] 8. Девять экранов концепций → concepts/{A-tablo,B-stalinka,C-fili}
+- [x] 9. Анти-шаблонная проверка
+- [x] 10. Независимое ревью → DESIGN_REVIEW.md (2 раунда ревьюера + раунд 3 студии)
+- [x] 11. Презентация заказчику — ЖДЁМ ВЫБОР (доска: https://claude.ai/artifact/LRXhZkKFR8bgCfm16oHJQ2)
 
 ## После утверждения концепции
 - [ ] DESIGN.md: токены, шкала, компоненты, моушн
