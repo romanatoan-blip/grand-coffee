@@ -31,7 +31,7 @@ button:active{transform:scale(.96)}
 .stage .glass{position:absolute;bottom:58px;left:50%;transform:translateX(-50%)}
 .stage .main{height:270px}
 .stage .side{height:170px;opacity:.9;filter:saturate(.9)}
-.stage .l{left:-6%}.stage .rr{left:106%}
+.stage .l{left:2%}.stage .rr{left:98%}
 .stage .info{position:absolute;left:0;right:0;bottom:0;text-align:center}
 .stage h2{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:-.02em}
 .stage .info p{font-size:14px;color:var(--pine2);margin-top:2px}
@@ -81,7 +81,7 @@ button:active{transform:scale(.96)}
 .addbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:10px;background:linear-gradient(rgba(255,255,255,0),#fff 28%)}
 .cnt{display:flex;align-items:center;height:60px;border-radius:30px;background:#F1F4F1;padding:0 6px}
 .cnt button{width:44px;height:48px;display:grid;place-items:center}.cnt span{width:20px;text-align:center;font-family:var(--disp);font-weight:500}
-.go{height:60px;border-radius:30px;background:var(--pine);color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:0 24px}
+.go{gap:12px;height:60px;border-radius:30px;background:var(--pine);color:#fff;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;padding:0 24px}
 .go .d{font-weight:500}
 
 /* ---------- CART: the tray ---------- */
@@ -112,6 +112,13 @@ button:active{transform:scale(.96)}
 .payline b{color:var(--pine)}
 .order{position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));height:60px;border-radius:30px;background:var(--pine);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-weight:700;font-size:16px}
 .order .d{font-weight:500}
+@media (max-width:359px){
+  .usual{grid-template-columns:48px 1fr auto;height:60px}.usual .ph{width:48px;height:48px}
+  .usual button{padding:0 14px}.usual button .p{display:none}
+  .stage{height:310px}.stage .main{height:230px}.stage .side{height:140px}.stage h2{font-size:23px}
+  .go{padding:0 18px;font-size:15px}.name h1{font-size:24px}.name .d{font-size:19px}
+  .ct h1{font-size:24px}.tray{height:170px}.tray img{transform:scale(.85);transform-origin:50% 100%}
+}
 </style>
 </head>
 <body>
@@ -132,12 +139,11 @@ document.getElementById('home').innerHTML = `
   <div class="stage">
     <img class="glass side l" src="${img('latte')}" alt="">
     <img class="glass side rr" src="${img('raf')}" alt="">
-    <div class="shadow" style="bottom:56px;width:200px;height:26px"></div>
     <img class="glass main" src="${img('cappuccino')}" alt="Капучино">
     <div class="info"><h2>Капучино</h2><p>от <span class="d">${R(250)}</span> · готовим за 4 мин</p></div>
   </div>
   <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-  <div class="usual"><div class="ph"><img src="${img('flat-white')}" alt=""></div><div><b>Как обычно</b><span>${GC.usual.line}</span></div><button>Повторить · ${R(360)}</button></div>
+  <div class="usual"><div class="ph"><img src="${img('flat-white')}" alt=""></div><div><b>Как обычно</b><span>флэт уайт, овсяное</span></div><button>Повторить<span class="p"> · ${R(360)}</span></button></div>
   <div class="chips">${GC.categories.map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div>
   <div class="list">${['flat-white','americano','espresso'].map(id=>{const p=P[id];return `<div class="it"><div class="ph"><img src="${img(id)}" alt=""></div><div><b>${p.name}</b><p>${p.desc}</p></div><span class="pr">${p.sizes.length>1?'от ':''}${R(from(p))}</span></div>`}).join('')}</div>
   <div class="cartpill"><span class="stack">${GC.cart.map(i=>`<span><img src="${img(i.id)}" alt=""></span>`).join('')}</span><span>Корзина</span><span class="d">${R(GC.cartTotal)}</span></div>`;
@@ -146,7 +152,7 @@ const c = P.cappuccino;
 document.getElementById('card').innerHTML = `
   <div class="veil"></div>
   <div class="sheet"><div class="grab"></div>
-    <div class="show"><div class="shadow"></div><img src="${img('cappuccino')}" alt="Капучино"><div class="scale">350 мл<br>в натуральную величину*</div></div>
+    <div class="show"><img src="${img('cappuccino')}" alt="Капучино"><div class="scale">350 мл</div></div>
     <div class="name"><h1>Капучино</h1><span class="d">${R(GC.card.total)}</span></div>
     <p class="desc">${c.desc}</p>
     <div class="sz">${c.sizes.map((s,i)=>`<button class="${s[0]==='M'?'on':''}">${cup(18+i*7)}<b>${s[1]} мл</b><i>${R(s[2])}</i></button>`).join('')}</div>
@@ -160,7 +166,7 @@ document.getElementById('card').innerHTML = `
 const H = {cappuccino:150,'iced-latte':190,'bumble':185};
 document.getElementById('cart').innerHTML = `
   <div class="ct"><h1>Поднос</h1><span>3 напитка</span></div>
-  <div class="tray">${GC.cart.map(i=>`<div class="g"><div class="shadow"></div><img src="${img(i.id)}" style="height:${H[i.id]}px" alt=""></div>`).join('')}</div>
+  <div class="tray">${GC.cart.map(i=>`<div class="g"><img src="${img(i.id)}" style="height:${H[i.id]}px" alt=""></div>`).join('')}</div>
   <div class="rows">${GC.cart.map(i=>`<div class="cr"><div><b>${i.name}</b><p>${i.opts}</p></div><div class="r"><span class="d">${R(i.price)}</span><div class="st"><button>${icon('minus',14,2)}</button><span>1</span><button>${icon('plus',14,2)}</button></div></div></div>`).join('')}</div>
   <div class="pick"><div class="lab">Когда заберёте</div><div class="ts">${GC.slots.slice(0,5).map((t,i)=>`<button class="${i===0?'on':''} ${i===2?'x':''}"><b>${t}</b><i>${i===0?'скорее':i===2?'занято':'к '+t}</i></button>`).join('')}</div></div>
   <div class="payline">${icon('wallet',20)}<span><b>Оплата при получении</b> — картой или наличными</span></div>

@@ -24,10 +24,10 @@ window.tgChrome = function ({ bg = "#ffffff", fg = "#000000", sub = "мини-п
   .tg-status{height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 9px 34px;box-sizing:border-box}
   .tg-time{font-weight:600;font-size:16px;letter-spacing:-.01em}
   .tg-icons{display:flex;gap:6px;align-items:center}.tg-icons svg{fill:currentColor}
-  .tg-head{height:56px;display:grid;grid-template-columns:90px 1fr 90px;align-items:center;padding:0 16px;box-sizing:border-box}
+  .tg-head{height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 16px;box-sizing:border-box}
   .tg-close{font-size:16px;opacity:.9}
   .tg-title{display:flex;flex-direction:column;align-items:center;line-height:1.15}
-  .tg-title b{font-size:16px;font-weight:600}.tg-title i{font-style:normal;font-size:12px;opacity:.55}
+  .tg-title{white-space:nowrap}.tg-title b{font-size:16px;font-weight:600}.tg-title i{font-style:normal;font-size:12px;opacity:.55}
   .tg-more{justify-self:end;display:flex}.tg-more svg{fill:currentColor}
   body{padding-top:103px!important}`;
   document.head.appendChild(css);

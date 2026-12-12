@@ -31,6 +31,7 @@ button:active{transform:scale(.97)}
 .mark span{font-size:13px;color:var(--ink2);font-variant-numeric:diagonal-fractions}
 .ready{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2)}
 .ready b{color:var(--coffee);font-weight:600}
+.hero > div{min-width:0}
 .hero{margin:0 20px;display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:end;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .hero .arch{height:196px;background:var(--ochre)}
 .hero .arch img{height:240px;bottom:-26px}
@@ -102,6 +103,13 @@ button:active{transform:scale(.97)}
 .sum b small{font-family:var(--sans);font-size:24px;font-weight:500;margin-left:4px}
 .k-buy{position:fixed;left:0;right:0;bottom:0;padding:12px 16px max(14px,env(safe-area-inset-bottom));background:linear-gradient(rgba(247,245,241,0),var(--porcelain) 30%)}
 .k-buy button{width:100%;height:58px;border-radius:29px;background:var(--coffee);color:var(--porcelain);display:flex;justify-content:center;align-items:center;font-weight:600;font-size:16px;gap:8px}
+@media (max-width:359px){
+  .mark span{display:none}
+  .hero{grid-template-columns:118px 1fr;gap:14px}.hero .arch{height:160px}.hero .arch img{height:196px;bottom:-20px}
+  .hero h2{font-size:23px}.pill{height:42px;padding:0 16px;font-size:14px}.pill .p{display:none}
+  .gallery{gap:18px 10px;padding:12px 16px 120px}.tile .arch{height:172px}.tile .arch img{height:196px}
+  .c-hero .arch{width:200px;height:290px}.c-hero img{height:310px}.c-name h1{font-size:38px}
+}
 </style>
 </head>
 <body>
@@ -123,7 +131,7 @@ document.getElementById('home').innerHTML = `
   <div class="hero">
     <div class="arch" style="background:${FIELD['flat-white']}"><img src="${img('flat-white')}" alt=""></div>
     <div><div class="k">Как обычно</div><h2>Флэт уайт на овсяном</h2><p>200 мл · без сахара</p>
-      <button class="pill">Повторить · <span class="num">${R(GC.usual.total)}</span></button></div>
+      <button class="pill">Повторить<span class="p"> · <span class="num">${R(GC.usual.total)}</span></span></button></div>
   </div>
   <div class="cats">${GC.categories.map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div>
   <div class="gallery">${['cappuccino','latte','raf','cocoa'].map(id=>{const p=P[id];return `
@@ -153,8 +161,8 @@ document.getElementById('cart').innerHTML = `
   <div class="when"><div class="k">Будет готов к</div><div class="big num">${GC.nextSlot}</div>
     <div class="times">${GC.slots.slice(0,4).map((t,i)=>`<button class="${i===0?'on':''} ${i===2?'x':''}">${t}</button>`).join('')}</div></div>
   <div class="pay">${icon('wallet',22)}<span><b>Оплата при получении.</b> Картой или наличными</span></div>
-  <div class="sum"><span>Итого</span><b class="num">1 150<small>₽</small></b></div>
-  <div class="k-buy"><button>Оформить заказ</button></div>`;
+  <div style="height:96px"></div>
+  <div class="k-buy"><button><span>Оформить заказ</span><span class="num" style="opacity:.6">·</span><span class="num">${R(GC.cartTotal)}</span></button></div>`;
 
 const h=new URLSearchParams(location.search).get('s')||(location.hash||'#home').slice(1);
 const bg = h==='card' ? '#5B1F24' : '#F7F5F1', fg = h==='card' ? '#F5E9E2' : '#1A1411';

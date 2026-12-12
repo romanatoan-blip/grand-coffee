@@ -29,7 +29,7 @@ DRINKS = {
     "raf": dict(vessel="low", fill=0.9, top="raf", foam=0.008,
                 layers=[(0, (0.86, 0.76, 0.6)), (1, (0.92, 0.84, 0.7))]),
     "americano": dict(vessel="low", fill=0.85, top="americano", foam=0.002,
-                      layers=[(0, (0.035, 0.014, 0.006)), (1, (0.05, 0.02, 0.008))], sss=0.15),
+                      layers=[(0, (0.022, 0.009, 0.004)), (1, (0.035, 0.014, 0.006))], sss=0.0),
     "cocoa": dict(vessel="low", fill=0.88, top="cocoa", foam=0.004, marshmallow=True,
                   layers=[(0, (0.09, 0.035, 0.015)), (1, (0.13, 0.055, 0.025))], sss=0.35),
     "iced-latte": dict(vessel="tall", fill=0.8, top="heart_flat", ice=7, foam=0.0,
@@ -55,6 +55,8 @@ VESSELS = {
 }
 
 LIGHT = 1.0
+VIEW = "Standard"
+EXPOSURE = -1.2
 BG = None  # linear RGB tuple when rendering on a coloured sweep
 
 # ---------------------------------------------------------------- helpers
@@ -155,8 +157,9 @@ def liquid_material(spec, z0, z1):
         e.color = (*col, 1)
     ramp.color_ramp.interpolation = "EASE"
     nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
-    b.inputs["Roughness"].default_value = 0.25
-    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Roughness"].default_value = 0.06
+    b.inputs["Specular IOR Level"].default_value = 0.35
+    b.inputs["Coat Weight"].default_value = spec.get("coat", 0.35)
     b.inputs["Coat Roughness"].default_value = 0.02
     b.inputs["Coat IOR"].default_value = 1.5
     if spec.get("clear"):
@@ -350,9 +353,10 @@ def studio(view, height, size, samples):
     sc.render.resolution_y = int(size * 1.25)
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.color_mode = "RGBA"
-    sc.view_settings.view_transform = "AgX"
+    sc.view_settings.view_transform = VIEW
+    sc.view_settings.exposure = EXPOSURE
     try:
-        sc.view_settings.look = "AgX - Punchy"
+        sc.view_settings.look = "None" if VIEW == "Standard" else "AgX - Punchy"
     except Exception:
         pass
 
@@ -360,7 +364,7 @@ def studio(view, height, size, samples):
     sc.world = world
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.82, 0.8, 0.78, 1)
-    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.25
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.12
 
     if BG is None:
         # shadow catcher floor (transparent cut-out)
@@ -441,7 +445,7 @@ def studio(view, height, size, samples):
 
 
 def main():
-    global LIGHT, BG
+    global LIGHT, BG, EXPOSURE
     args = sys.argv[1:]
     samples, size, view, out = 192, 900, "hero", None
     ids = []
@@ -454,6 +458,9 @@ def main():
             size = int(args[i + 1]); i += 2; continue
         if a == "--view":
             view = args[i + 1]; i += 2; continue
+        if a == "--exposure":
+
+            EXPOSURE = float(args[i + 1]); i += 2; continue
         if a == "--light":
 
             LIGHT = float(args[i + 1]); i += 2; continue
