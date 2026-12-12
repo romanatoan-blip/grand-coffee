@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Grand Coffee — три концепции Mini App</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Golos Text', sans-serif; color: #1A1411; font-size: 10.5pt; line-height: 1.45; background:#fff; }
+.page { width: 297mm; height: 210mm; padding: 16mm 18mm 14mm; position: relative; overflow: hidden; page-break-after: always; background: #F7F5F1; }
+.page:last-child { page-break-after: auto; }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 8pt; color: #8a817a; }
+h1, h2, h3 { font-family: 'Playfair', serif; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+h1 { font-size: 46pt; line-height: 1.02; }
+h2 { font-size: 24pt; line-height: 1.1; margin-bottom: 5mm; }
+h3 { font-size: 13pt; margin: 3mm 0 1.5mm; }
+.kicker { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #8a6a3f; font-weight: 600; margin-bottom: 3mm; }
+p + p { margin-top: 2mm; }
+ul { padding-left: 4.5mm; }
+li { margin: .8mm 0; }
+.muted { color: #6f655d; }
+.tag { display: inline-block; font-size: 7.5pt; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .6mm 2mm; border-radius: 2mm; margin-right: 1.5mm; }
+.t-ok { background: #dfeadf; color: #1f4d2c; } .t-as { background: #f3e6cf; color: #7a5212; } .t-demo { background: #e3e6ee; color: #2b3a5c; }
+
+/* cover */
+.cover { background: #5B1F24; color: #F7F5F1; display: grid; grid-template-columns: 1fr 142mm; gap: 8mm; }
+.cover .kicker { color: #e2b77a; }
+.cover .lede { font-size: 13pt; margin-top: 7mm; max-width: 100mm; color: #efe3d8; }
+.cover .meta { margin-top: 22mm; max-width: 100mm; font-size: 9pt; color: #d9c6b8; line-height: 1.6; }
+.cover .shots { display: flex; gap: 4mm; align-items: center; justify-content: flex-end; height: 100%; }
+.cover .shots img { height: 112mm; border-radius: 5mm; box-shadow: 0 4mm 12mm rgba(0,0,0,.35); }
+.cover .shots img:nth-child(1), .cover .shots img:nth-child(3) { height: 92mm; }
+
+/* summary */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
+.verdict { background: #fff; border-radius: 4mm; padding: 7mm; border-left: 3mm solid #5B1F24; }
+.verdict .big { font-family: 'Playfair', serif; font-size: 30pt; font-weight: 600; line-height: 1; }
+.bars { margin-top: 4mm; }
+.bar { display: grid; grid-template-columns: 42mm 1fr 20mm; align-items: center; gap: 3mm; margin: 3mm 0; font-size: 10pt; }
+.bar .track { height: 5mm; background: #e9e4dd; border-radius: 3mm; position: relative; overflow: hidden; }
+.bar .r1 { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(0,0,0,.14); }
+.bar .r2 { position: absolute; left: 0; top: 1.2mm; bottom: 1.2mm; border-radius: 2mm; }
+.bar .n { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.legend { font-size: 8pt; color: #6f655d; }
+.toc { columns: 2; font-size: 9.5pt; margin-top: 3mm; }
+.toc li { list-style: none; break-inside: avoid; }
+.toc b { display: inline-block; width: 7mm; color: #8a6a3f; }
+
+/* concept page */
+.concept { display: grid; grid-template-columns: 1fr 151mm; gap: 9mm; }
+.concept .shots { display: flex; gap: 4mm; align-items: flex-start; }
+.concept .shots figure { width: 47mm; }
+.concept .shots img { width: 47mm; border-radius: 3.5mm; display: block; box-shadow: 0 1.5mm 5mm rgba(0,0,0,.14); }
+.concept figcaption { font-size: 8pt; color: #6f655d; margin-top: 1.5mm; text-align: center; }
+.concept .text { font-size: 9.6pt; }
+.concept .score { display: flex; gap: 3mm; align-items: baseline; margin: 2mm 0 3mm; }
+.concept .score .big { font-family: 'Playfair', serif; font-size: 26pt; font-weight: 600; line-height: 1; }
+.pill { display: inline-block; padding: 1mm 3mm; border-radius: 3mm; font-size: 8.5pt; font-weight: 600; color: #fff; }
+.sw { display: inline-block; width: 4mm; height: 4mm; border-radius: 1mm; vertical-align: -.6mm; margin-right: 1mm; }
+.pc { display: grid; grid-template-columns: 1fr; gap: 4mm; margin-top: 2mm; }
+.pc div { background: #fff; border-radius: 3mm; padding: 3mm 3.5mm; }
+.pc h4 { font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1mm; }
+
+/* table */
+table { width: 100%; border-collapse: collapse; font-size: 10pt; font-variant-numeric: tabular-nums; }
+th, td { padding: 2.1mm 3mm; border-bottom: .3mm solid #e2dbd2; text-align: left; }
+th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; color: #6f655d; font-weight: 600; }
+td.c, th.c { text-align: center; }
+tr.total td { font-weight: 700; border-bottom: none; border-top: .6mm solid #1A1411; font-size: 11pt; }
+.up { color: #1f6b3a; font-weight: 600; }
+
+/* research */
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; font-size: 9.2pt; }
+.card { background: #fff; border-radius: 3.5mm; padding: 5mm; }
+.card h3 { margin-top: 0; }
+.card li { margin: 1.1mm 0; }
+
+/* photos */
+.photos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.photos figure { background: #1F3B33; border-radius: 3mm; padding: 1mm 1mm 2mm; text-align: center; }
+.photos figure:nth-child(3n+2) { background: #5B1F24; }
+.photos figure:nth-child(3n) { background: #A8742F; }
+.photos img { width: 100%; display: block; }
+.photos figcaption { color: #F7F5F1; font-size: 8pt; }
+
+.choice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 4mm; }
+.choice div { background: #fff; border-radius: 3.5mm; padding: 4.5mm; font-size: 9.2pt; border-top: 2mm solid #ccc; }
+.choice b { display: block; font-family: 'Playfair', serif; font-size: 13pt; margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div>
+    <div class="kicker">Этап 11 · выбор направления</div>
+    <h1>Grand Coffee<br>Telegram<br>Mini&nbsp;App</h1>
+    <p class="lede">Три визуальные концепции, итоги независимого ревью и рекомендация студии. Нужно решение: в каком направлении продолжаем разработку.</p>
+    <div class="meta">
+      Кофейня: Москва, Большая Филёвская ул., 19/18к2<br>
+      Сценарий: заказ навынос, самовывоз, оплата при получении (демо, без реальных платежей)<br>
+      Макеты — 390 px (iPhone), данные меню демонстрационные · декабрь 2026
+    </div>
+  </div>
+  <div class="shots">
+    <img src="../board/img/A-home.jpg" alt="">
+    <img src="../board/img/B-home.jpg" alt="">
+    <img src="../board/img/C-home.jpg" alt="">
+  </div>
+</section>
+
+<!-- 2. SUMMARY -->
+<section class="page">
+  <div class="kicker">Коротко</div>
+  <h2>Рекомендация: развивать «Сталинку»</h2>
+  <div class="grid2">
+    <div>
+      <div class="verdict">
+        <div class="big">B «Сталинка» — 77/100</div>
+        <p style="margin-top:3mm">Единственное направление со своим лицом. Арка взята из архитектуры дома 1940 года, глубокие «фасадные» цвета работают как поле для напитка. После двух раундов правок вариант вырос сильнее других (+9). Ревьюер рекомендует развивать именно его.</p>
+        <p>Удобство «Табло» (13/15 у A) стоит перенести внутрь B: время готовности как главную информацию, плотный список и крупную кнопку повтора.</p>
+      </div>
+      <h3>Баллы ревью, 100-балльная рубрика</h3>
+      <div class="bars">
+        <div class="bar"><span>B «Сталинка»</span><div class="track"><div class="r1" style="width:68%"></div><div class="r2" style="width:77%;background:#5B1F24"></div></div><span class="n">68 → 77</span></div>
+        <div class="bar"><span>A «Табло»</span><div class="track"><div class="r1" style="width:62%"></div><div class="r2" style="width:65%;background:#0A8FD6"></div></div><span class="n">62 → 65</span></div>
+        <div class="bar"><span>C «Фили»</span><div class="track"><div class="r1" style="width:61%"></div><div class="r2" style="width:63%;background:#17301F"></div></div><span class="n">61 → 63</span></div>
+        <div class="legend">Серая полоса — раунд 1, цветная — раунд 2 после исправлений. Порог уровня портфолио — 80 баллов без критических проблем.</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Что честно сказать сразу</h3>
+      <ul>
+        <li>До уровня портфолио пока не дотягивает ни одна концепция. B ближе всех: критические замечания раунда 2 студия закрыла (раунд 3 — сверка автора по скриншотам, ревьюер баллы не пересчитывал).</li>
+        <li>Все три варианта собраны на одном каркасе экранов: главная → карточка → корзина. Альтернативную структуру главной проработаем уже внутри выбранного направления.</li>
+        <li>C «Фили» по эмоции слишком близок к Drinkit. Ревьюер советует его закрыть.</li>
+        <li>Фото напитков — наши 3D-рендеры (Blender), а не фото кофейни. Цены и меню — демо. Реальные фото и меню нужны от заказчика.</li>
+      </ul>
+      <h3>Содержание</h3>
+      <ul class="toc">
+        <li><b>3</b>B «Сталинка» — рекомендуем</li>
+        <li><b>4</b>A «Табло»</li>
+        <li><b>5</b>C «Фили»</li>
+        <li><b>6</b>Ревью по критериям</li>
+        <li><b>7</b>Исследование: бизнес, Drinkit, шрифты</li>
+        <li><b>8</b>Фото-серия напитков</li>
+        <li><b>9</b>Следующие шаги и выбор</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Grand Coffee · концепции Mini App</span><span>2</span></div>
+</section>
+
+<!-- 3. B -->
+<section class="page">
+  <div class="concept">
+    <div class="text">
+      <div class="kicker">Концепция B · рекомендуем</div>
+      <h2 style="margin-bottom:2mm">«Сталинка»</h2>
+      <div class="score"><span class="big">77</span><span class="muted">/100 · было 68</span> <span class="pill" style="background:#5B1F24">лидер</span></div>
+      <p><b>Идея.</b> Дом 1940 года с высокими арочными окнами. Каждый напиток — портрет в арке на своём глубоком цветовом поле, как вечерние витрины первого этажа сталинки. «Grand» здесь — масштаб, симметрия и цвет, а не золото и вензеля.</p>
+      <p><b>Шрифты.</b> Playfair для названий, Golos Text для интерфейса и цен.</p>
+      <p><b>Цвет.</b> <span class="sw" style="background:#5B1F24"></span>бордо <span class="sw" style="background:#1F3B33"></span>бутылочный <span class="sw" style="background:#A8742F"></span>охра на молочном фарфоре #F7F5F1. Кнопка действия перекрашивается в цвет поля текущего напитка.</p>
+      <p><b>Механика.</b> Повтор «Как обычно» вынесен в нижнюю панель у большого пальца. Когда в корзине что-то есть, панель превращается в корзину.</p>
+      <div class="pc">
+        <div><h4 class="up">Сильное</h4>Свой образ из реального места · аппетитная подача · лучшая типографика (11/15) · закрыты все критические замечания раунда 2</div>
+        <div><h4 style="color:#9a3b2a">Риски</h4>«Ресторанность» и медленный выбор · много цветов требует дисциплины · на 390 px обрезается название в доке, на 320 px скрыт адрес</div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="../board/img/B-home.jpg" alt=""><figcaption>Главная</figcaption></figure>
+      <figure><img src="../board/img/B-card.jpg" alt=""><figcaption>Карточка напитка</figcaption></figure>
+      <figure><img src="../board/img/B-cart.jpg" alt=""><figcaption>Корзина и время</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Grand Coffee · концепции Mini App</span><span>3</span></div>
+</section>
+
+<!-- 4. A -->
+<section class="page">
+  <div class="concept">
+    <div class="text">
+      <div class="kicker">Концепция A · образец удобства</div>
+      <h2 style="margin-bottom:2mm">«Табло»</h2>
+      <div class="score"><span class="big">65</span><span class="muted">/100 · было 62</span> <span class="pill" style="background:#0A8FD6">лучший UX</span></div>
+      <p><b>Идея.</b> Главный продукт кофейни у метро — уверенность, что кофе будет готов к выходу. Интерфейс говорит временем: «Заберёте в 8:42». Язык табло отправлений: строгие строки, крупные цифры, один сигнальный цвет.</p>
+      <p><b>Шрифты.</b> Onest для интерфейса, Martian Mono для данных (время, цены, номер заказа).</p>
+      <p><b>Цвет.</b> <span class="sw" style="background:#F2F3F0;border:.2mm solid #ccc"></span>бетонный белый <span class="sw" style="background:#15181B"></span>графит <span class="sw" style="background:#0A8FD6"></span>сигнальный голубой — только для времени и главного действия.</p>
+      <p><b>Механика.</b> Плотный список на 6–7 позиций, залитая кнопка «Повторить», лента слотов как табло отправлений.</p>
+      <div class="pc">
+        <div><h4 class="up">Сильное</h4>Самый быстрый заказ (удобство 13/15) · отлично ложится на статус заказа и панель бариста · согласованность 5/5</div>
+        <div><h4 style="color:#9a3b2a">Риски</h4>Нет бренда: оригинальность 3/10 · холодно и «сервисно» · вкус уходит на второй план</div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="../board/img/A-home.jpg" alt=""><figcaption>Главная</figcaption></figure>
+      <figure><img src="../board/img/A-card.jpg" alt=""><figcaption>Карточка напитка</figcaption></figure>
+      <figure><img src="../board/img/A-cart.jpg" alt=""><figcaption>Корзина и время</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Grand Coffee · концепции Mini App</span><span>4</span></div>
+</section>
+
+<!-- 5. C -->
+<section class="page">
+  <div class="concept">
+    <div class="text">
+      <div class="kicker">Концепция C · не рекомендуем</div>
+      <h2 style="margin-bottom:2mm">«Фили»</h2>
+      <div class="score"><span class="big">63</span><span class="muted">/100 · было 61</span> <span class="pill" style="background:#8a817a">закрыть</span></div>
+      <p><b>Идея.</b> Кофе с собой — это прогулка в парк «Фили». Фон меняется со временем суток (утро, день, вечер). Стакан растёт при выборе объёма S → M → L, корзина — «поднос» со стаканами в реальном масштабе.</p>
+      <p><b>Шрифты.</b> Unbounded для названий и цен, Manrope для текста.</p>
+      <p><b>Цвет.</b> <span class="sw" style="background:#DCE8EE"></span>утро <span class="sw" style="background:#F4EBD2"></span>день <span class="sw" style="background:#F1D9C6"></span>вечер, текст и кнопки <span class="sw" style="background:#17301F"></span>хвойные.</p>
+      <p><b>Механика.</b> Сцена с одним крупным напитком, лента категорий, у позиций кнопки «+» 44 px.</p>
+      <div class="pc">
+        <div><h4 class="up">Сильное</h4>Лёгкий, дружелюбный характер · растущий стакан — понятная и живая механика</div>
+        <div><h4 style="color:#9a3b2a">Риски</h4>По эмоции близок к Drinkit · оригинальность 5/10 · не работает на 320 px · контраст доплат 2.8:1 · градиенты рискуют стать «AI-обоями»</div>
+      </div>
+    </div>
+    <div class="shots">
+      <figure><img src="../board/img/C-home.jpg" alt=""><figcaption>Главная</figcaption></figure>
+      <figure><img src="../board/img/C-card.jpg" alt=""><figcaption>Карточка напитка</figcaption></figure>
+      <figure><img src="../board/img/C-cart.jpg" alt=""><figcaption>Корзина («поднос»)</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span>Grand Coffee · концепции Mini App</span><span>5</span></div>
+</section>
+
+<!-- 6. REVIEW TABLE -->
+<section class="page">
+  <div class="kicker">Независимое ревью · раунды 1 → 2</div>
+  <h2>Баллы по критериям</h2>
+  <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:10mm">
+    <table>
+      <tr><th>Критерий (макс.)</th><th class="c">B «Сталинка»</th><th class="c">A «Табло»</th><th class="c">C «Фили»</th></tr>
+      <tr><td>Композиция (15)</td><td class="c">10 → <span class="up">12</span></td><td class="c">10 → 10</td><td class="c">8 → <span class="up">9</span></td></tr>
+      <tr><td>Типографика (15)</td><td class="c">11 → 11</td><td class="c">9 → 9</td><td class="c">9 → 9</td></tr>
+      <tr><td>Визуальная иерархия (10)</td><td class="c">7 → <span class="up">8</span></td><td class="c">7 → <span class="up">8</span></td><td class="c">6 → 6</td></tr>
+      <tr><td>Оригинальность (10)</td><td class="c">7 → 7</td><td class="c">3 → 3</td><td class="c">5 → 5</td></tr>
+      <tr><td>Цветовая гармония (10)</td><td class="c">7 → <span class="up">8</span></td><td class="c">5 → 5</td><td class="c">7 → 7</td></tr>
+      <tr><td>Графика и фото (10)</td><td class="c">7 → 7</td><td class="c">5 → 5</td><td class="c">7 → 7</td></tr>
+      <tr><td>Удобство взаимодействия (15)</td><td class="c">8 → <span class="up">11</span></td><td class="c">12 → <span class="up">13</span></td><td class="c">9 → <span class="up">10</span></td></tr>
+      <tr><td>Соответствие бизнесу (5)</td><td class="c">4 → 4</td><td class="c">3 → 3</td><td class="c">4 → 4</td></tr>
+      <tr><td>Согласованность (5)</td><td class="c">4 → <span class="up">5</span></td><td class="c">5 → 5</td><td class="c">3 → 3</td></tr>
+      <tr><td>Доступность (5)</td><td class="c">3 → <span class="up">4</span></td><td class="c">3 → <span class="up">4</span></td><td class="c">3 → 3</td></tr>
+      <tr class="total"><td>Итого (100)</td><td class="c">68 → 77</td><td class="c">62 → 65</td><td class="c">61 → 63</td></tr>
+    </table>
+    <div style="font-size:9.4pt">
+      <h3 style="margin-top:0">Как проводилось ревью</h3>
+      <p>Ревьюер — отдельный агент, который не участвовал в создании макетов. Он оценивал обезличенные скриншоты (X, Y, Z) на 320, 390 и 430 px по 100-балльной рубрике.</p>
+      <h3>Вердикт ревьюера</h3>
+      <ul>
+        <li><b>B:</b> развивать. Это единственный кандидат в портфолио.</li>
+        <li><b>A:</b> как стиль не развивать, но использовать как образец UX.</li>
+        <li><b>C:</b> закрыть: правки не изменили сути, сходство с Drinkit сохраняется.</li>
+      </ul>
+      <h3>Раунд 3 (студия, по B)</h3>
+      <p>Закрыты 5 критических замечаний: заголовок карточки на 320 px, подложка под «В корзину», слоты времени на 320 px, повтор у большого пальца, тройной повтор бренда. Это сверка автора, ревьюер баллы не пересчитывал.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Полный текст: DESIGN_REVIEW.md</span><span>6</span></div>
+</section>
+
+<!-- 7. RESEARCH -->
+<section class="page">
+  <div class="kicker">На чём основаны решения</div>
+  <h2>Исследование</h2>
+  <div class="cols3">
+    <div class="card">
+      <h3>Бизнес</h3>
+      <p class="muted" style="margin-bottom:1.5mm"><span class="tag t-ok">подтверждено</span>открытые источники</p>
+      <ul>
+        <li>Большая Филёвская, 19/18к2, 1 этаж; тел. +7 (919) 169-53-11</li>
+        <li>Пн–Пт 07:30–22:00, Сб 08:00–22:00, Вс 09:00–22:00</li>
+        <li>Классика: эспрессо, американо, капучино, латте, флэт уайт, раф, мокко — по 3 объёма; средний чек ≈ 500 ₽</li>
+        <li>Ближайшее метро — «Багратионовская», 400 м</li>
+        <li>Кирпичная сталинка 1940 года, в доме ВкусВилл</li>
+      </ul>
+      <p style="margin-top:2mm"><span class="tag t-as">внимание</span>есть одноимённая сеть кофе-автоматов «Grand Coffee», нужно разделять. Открытых вопросов к заказчику — 14.</p>
+      <p><span class="tag t-demo">демо</span>меню из 22 позиций и цены в макетах.</p>
+    </div>
+    <div class="card">
+      <h3>Drinkit — что берём</h3>
+      <p class="muted" style="margin-bottom:1.5mm">Только продуктовая логика. Логотип, название и графику не копируем.</p>
+      <ul>
+        <li><b>Сохранить:</b> сразу меню, без онбординга; цена пересчитывается вживую; честная настройка напитка; сохранённый рецепт с повтором в одно касание; единый статус и уведомление от бота</li>
+        <li><b>Переосмыслить:</b> публичные миксы → личный «Мой обычный»; smart-стойку → слот выдачи «Будет готово к 08:40»; тяжёлые анимации → лёгкий хаптик; оплату → явное «на кассе при получении»</li>
+        <li><b>Не подходит:</b> smart-стойка и QR-выдача, выбор точки, ИИ-рецепты, мини-игры и промо-карусели, отдельная регистрация (личность уже есть в Telegram)</li>
+      </ul>
+      <p class="muted" style="margin-top:2mm">Анализ сделан по текстам и описаниям: сайт и сторы закрыты сетевыми ограничениями, скриншоты не просматривались.</p>
+    </div>
+    <div class="card">
+      <h3>Визуальные референсы и шрифты</h3>
+      <ul>
+        <li>Просмотрено 25 проектов, отобрано 8 референсов (R1–R8)</li>
+        <li>Каждый шрифт проверен по файлу на кириллицу и знак ₽</li>
+        <li>Без кириллицы (отклонены): Fraunces, Instrument Serif, Bricolage, Bebas</li>
+        <li>Без ₽ (отклонены): Playfair Display (старый), Tenor, Forum, Oranienbaum, Russo One</li>
+        <li>Прошли: Playfair (variable), Golos Text, Onest, Martian Mono, Unbounded, Manrope — все хранятся в проекте локально</li>
+      </ul>
+      <h3>Продукт</h3>
+      <p>Экраны гостя, корзины и бариста; цены и статусы считает сервер; слоты по 5 минут; около 30 состояний интерфейса — см. PRODUCT.md и USER_FLOWS.md.</p>
+    </div>
+  </div>
+  <div class="foot"><span>BUSINESS.md · DRINKIT_ANALYSIS.md · RESEARCH.md · PRODUCT.md</span><span>7</span></div>
+</section>
+
+<!-- 8. PHOTOS -->
+<section class="page">
+  <div class="kicker">Фото-серия</div>
+  <h2 style="margin-bottom:2mm">Напитки: 11 рендеров</h2>
+  <p class="muted" style="margin-bottom:5mm">3D-рендеры в Blender Cycles, единый свет и ракурс, прозрачный фон. Плейсхолдеры до съёмки реальных напитков кофейни. Это не фотографии Grand Coffee.</p>
+  <div class="photos">
+    <figure><img src="../../assets/photos/drinks/cappuccino.png"><figcaption>Капучино</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/flat-white.png"><figcaption>Флэт уайт</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/latte.png"><figcaption>Латте</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/raf.png"><figcaption>Раф</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/americano.png"><figcaption>Американо</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/espresso.png"><figcaption>Эспрессо</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/cocoa.png"><figcaption>Какао</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/iced-latte.png"><figcaption>Айс латте</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/bumble.png"><figcaption>Бамбл</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/iced-matcha.png"><figcaption>Айс матча</figcaption></figure>
+    <figure><img src="../../assets/photos/drinks/tea.png"><figcaption>Чай</figcaption></figure>
+  </div>
+  <div class="foot"><span>assets/photos/drinks</span><span>8</span></div>
+</section>
+
+<!-- 9. NEXT -->
+<section class="page">
+  <div class="kicker">Решение за вами</div>
+  <h2>Какое направление утверждаем?</h2>
+  <div class="choice">
+    <div style="border-top-color:#5B1F24"><b>B «Сталинка»</b>Рекомендация студии. Развиваем как есть и дорабатываем по замечаниям ревью.</div>
+    <div style="border-top-color:#A8742F"><b>B + UX из A</b>Образ «Сталинки» плюс время готовности и плотный быстрый список из «Табло». Тоже хороший вариант.</div>
+    <div style="border-top-color:#0A8FD6"><b>A «Табло»</b>Максимальная скорость заказа, но бренд придётся строить отдельно.</div>
+    <div style="border-top-color:#17301F"><b>C «Фили»</b>Не рекомендуем: слишком близко к Drinkit.</div>
+  </div>
+  <div class="grid2" style="margin-top:8mm">
+    <div>
+      <h3 style="margin-top:0">Что будет после выбора</h3>
+      <ul>
+        <li>DESIGN.md — дизайн-система: токены, компоненты, состояния</li>
+        <li>Интерактивный прототип: гость ↔ бариста, анимации</li>
+        <li>Визуальный QA на 320 / 360 / 390 / 430 / 768 px</li>
+        <li>Фронтенд React + TypeScript + Vite; бэкенд FastAPI + aiogram + PostgreSQL с проверкой initData Telegram</li>
+        <li>Тесты: заказ ≤ 45 с, повтор ≤ 15 с</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Что понадобится от вас (позже)</h3>
+      <ul>
+        <li>Актуальное меню и цены, фото напитков или согласие на съёмку</li>
+        <li>Ответы на открытые вопросы из BUSINESS.md (ёмкость бара, модификаторы, логотип)</li>
+        <li>Отдельное согласование перед реальными платежами и приёмом настоящих заказов</li>
+        <li>Telegram-бот и доступы — только к моменту публикации</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Grand Coffee · концепции Mini App</span><span>9</span></div>
+</section>
+
+</body>
+</html>
