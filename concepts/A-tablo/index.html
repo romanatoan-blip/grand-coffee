@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../shared/fonts.css">
 <style>
 :root{
-  --bg:#F2F3F0; --plate:#E3E5E1; --ink:#15181B; --ink2:#5E646A; --ink3:#8C9196; --line:#D6D9D4;
+  --bg:#F2F3F0; --plate:#E3E5E1; --ink:#15181B; --ink2:#5E646A; --ink3:#6B7075; --line:#D6D9D4;
   --signal:#0072BC; --signal-soft:#E3F0F8; --ok:#1C9A55;
   --sans:"Onest",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
   --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
@@ -33,7 +33,7 @@ button:active{transform:scale(.97)}
 .thumb img{position:absolute;left:50%;top:52%;width:150%;transform:translate(-50%,-50%)}
 .usual .n{font-weight:600;font-size:16px}
 .usual .s{font-size:13px;color:var(--ink2)}
-.btn-repeat{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:20px;font-weight:600;font-size:14px}
+.btn-repeat{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--ink);color:#fff;border-radius:22px;font-weight:600;font-size:14px}
 .tabs{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
 .tabs span{padding:16px 0 13px;font-size:15px;font-weight:500;color:var(--ink3);border-bottom:2px solid transparent}
 .tabs span.on{color:var(--ink);border-color:var(--ink)}
@@ -44,7 +44,7 @@ button:active{transform:scale(.97)}
 .row .d{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .p{font-size:13px;color:var(--ink);margin-top:6px}
 .row .p em{font-style:normal;color:var(--ink3);font-family:var(--sans);font-size:13px}
-.add{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.add{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink)}
 .row.off .n,.row.off .p{color:var(--ink3)}.row.off img{opacity:.45;filter:grayscale(1)}
 .tag{display:inline-block;font-size:12px;font-weight:500;color:var(--ink2);background:var(--plate);padding:2px 7px;border-radius:2px;margin-left:6px;vertical-align:2px}
 .cartbar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:60px;background:var(--ink);color:#fff;border-radius:6px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:0 18px}
@@ -96,7 +96,7 @@ button:active{transform:scale(.97)}
 .item .n{font-weight:600;font-size:16px}.item .o{font-size:13px;color:var(--ink2)}
 .item .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .item .rt .mono{font-size:14px;font-weight:500}
-.mini{display:grid;grid-template-columns:30px 22px 30px;align-items:center;height:32px;border:1.5px solid var(--line);border-radius:16px}
+.mini{display:grid;grid-template-columns:40px 22px 40px;align-items:center;height:40px;border-radius:20px!important;border:1.5px solid var(--line);border-radius:16px}
 .mini button{display:grid;place-items:center;height:100%}.mini span{text-align:center;font-family:var(--mono);font-stretch:87.5%;font-size:12.5px}
 .sect{padding:18px 20px 10px;border-top:1px solid var(--line)}
 .sect h3{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:12px}
@@ -161,7 +161,7 @@ document.getElementById('card').innerHTML = `
   <div class="dim"></div>
   <div class="sheet"><div class="grab"></div>
    <div class="scroll">
-    <div class="stage"><img src="${img('cappuccino')}" alt="Капучино"><button class="x">${icon('close',18,2)}</button></div>
+    <div class="stage"><img src="${img('cappuccino')}" alt="Капучино"></div>
     <div class="ttl"><h1>${c.name}</h1><div class="pr" data-roll>${rub(GC.card.total)}</div></div>
     <p class="sub">${c.desc}. Готовим за 4 минуты.</p>
     <div class="grp"><h3>Объём</h3>
@@ -186,7 +186,7 @@ document.getElementById('cart').innerHTML = `
   ${GC.cart.map(it=>`<div class="item">${thumb(it.id)}<div><div class="n">${it.name}</div><div class="o">${it.opts}</div></div>
     <div class="rt"><span class="mono">${rub(it.price)}</span><div class="mini"><button>${icon('minus',14,2)}</button><span>1</span><button>${icon('plus',14,2)}</button></div></div></div>`).join('')}
   <div class="sect"><h3>Время получения</h3>
-    <div class="slots">${GC.slots.slice(0,5).map((t,i)=>`<button class="slot ${i===0?'on':''} ${i===2?'full':''}"><b>${t}</b><i>${i===0?'скорее':i===2?'занято':'+'+(i*5-2+5)+' мин'}</i></button>`).join('')}</div>
+    <div class="slots">${GC.slots.slice(0,5).map((t,i)=>`<button class="slot ${i===0?'on':''} ${i===2?'full':''}"><b>${t}</b><i>${i===0?'скорее':i===2?'занято':'+'+GC.slotMin[i]+' мин'}</i></button>`).join('')}</div>
   </div>
   <div class="info">${icon('wallet',22)}<div><b>Оплата при получении</b>Картой или наличными на кассе</div></div>
   <div class="info">${icon('note',22)}<div><b>Комментарий бариста</b>Например, «без крышки»</div></div>
@@ -194,7 +194,7 @@ document.getElementById('cart').innerHTML = `
   <div style="height:90px"></div>
   <div class="cta"><button class="primary"><span>Отправить заказ</span><span class="mono">к ${GC.nextSlot}</span></button></div>`;
 
-tgChrome({bg:'#F2F3F0', fg:'#15181B'});
+tgChrome({bg:'#F2F3F0', fg:'#15181B', back: new URLSearchParams(location.search).get('s')==='card'});
 const show = () => { const h=new URLSearchParams(location.search).get('s')||(location.hash||'#home').slice(1); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===h || (h==='card' && s.id==='home'))); };
 addEventListener('hashchange',show); show();
 </script>

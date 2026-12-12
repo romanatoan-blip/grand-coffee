@@ -27,27 +27,29 @@ button:active{transform:scale(.96)}
 .hello{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 0}
 .hello .t{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--pine2);font-weight:600}
 .hello .r{font-size:14px;color:var(--pine2)}.hello .r b{font-family:var(--disp);font-weight:500;color:var(--pine)}
-.stage{position:relative;height:350px;margin-top:4px;overflow:hidden}
-.stage .glass{position:absolute;bottom:58px;left:50%;transform:translateX(-50%)}
-.stage .main{height:270px}
-.stage .side{height:170px;opacity:.9;filter:saturate(.9)}
+.stage{position:relative;height:296px;margin-top:0;overflow:hidden}
+.stage .glass{position:absolute;bottom:54px;left:50%;transform:translateX(-50%)}
+.stage .main{height:222px}
+.stage .side{height:140px;opacity:.9;filter:saturate(.9)}
 .stage .l{left:2%}.stage .rr{left:98%}
 .stage .info{position:absolute;left:0;right:0;bottom:0;text-align:center}
 .stage h2{font-family:var(--disp);font-weight:600;font-size:26px;letter-spacing:-.02em}
 .stage .info p{font-size:14px;color:var(--pine2);margin-top:2px}
-.dots{display:flex;gap:5px;justify-content:center;margin:14px 0 2px}
+.dots{display:flex;gap:5px;justify-content:center;margin:10px 0 0}
 .dots i{width:6px;height:6px;border-radius:3px;background:var(--pine3);opacity:.45}.dots i.on{width:18px;background:var(--pine);opacity:1}
 .usual{margin:14px 16px 0;height:64px;border-radius:32px;background:var(--surface);display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:0 8px 0 6px;box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(23,48,31,.4)}
 .usual .ph{width:52px;height:52px;border-radius:50%;background:var(--leaf);overflow:hidden;position:relative}
 .usual .ph img{position:absolute;height:74px;left:50%;top:4px;transform:translateX(-50%)}
 .usual b{display:block;font-size:15px;font-weight:700}.usual span{font-size:13px;color:var(--pine2)}
+.usual button span{color:inherit;font-size:inherit}
 .usual button{height:48px;padding:0 18px;border-radius:24px;background:var(--pine);color:#fff;font-weight:700;font-size:14px}
-.chips{display:flex;gap:8px;padding:18px 16px 4px;overflow:hidden}
+.chips{display:flex;gap:8px;padding:14px 16px 2px;overflow:hidden}
 .chips span{height:38px;padding:0 16px;border-radius:19px;display:flex;align-items:center;font-weight:600;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.55);color:var(--pine2)}
 .chips .on{background:var(--pine);color:#fff}
 .list{padding:6px 16px 110px}
-.it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px 0}
-.it .ph{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.7);position:relative;overflow:hidden}
+.it{display:grid;grid-template-columns:56px 1fr auto 44px;gap:12px;align-items:center;padding:6px 0}
+.it .add{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center}
+.it .ph{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.7);position:relative;overflow:hidden}
 .it .ph img{position:absolute;height:84px;left:50%;top:6px;transform:translateX(-50%)}
 .it b{font-weight:700;font-size:16px}.it p{font-size:13px;color:var(--pine2)}
 .it .pr{font-family:var(--disp);font-weight:500;font-size:14px}
@@ -60,8 +62,8 @@ button:active{transform:scale(.96)}
 .veil{position:fixed;inset:0;background:rgba(23,48,31,.32)}
 .sheet{position:fixed;left:0;right:0;bottom:0;top:112px;border-radius:32px 32px 0 0;background:linear-gradient(180deg,#EEF3F1 0,#FFFFFF 300px);overflow:hidden}
 .grab{width:40px;height:5px;border-radius:3px;background:rgba(23,48,31,.18);margin:10px auto 0}
-.show{position:relative;height:268px}
-.show img{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) scale(.9);transform-origin:50% 100%;height:250px;transition:transform .45s var(--spring)}
+.show{position:relative;height:236px}
+.show img{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) scale(.9);transform-origin:50% 100%;height:226px;transition:transform .45s var(--spring)}
 .show .shadow{bottom:14px;width:190px;height:28px}
 .scale{position:absolute;right:20px;bottom:30px;text-align:right;font-size:12px;color:var(--pine3);line-height:1.5}
 .name{display:flex;justify-content:space-between;align-items:baseline;padding:0 20px}
@@ -74,7 +76,7 @@ button:active{transform:scale(.96)}
 .sz b{font-size:14px;font-weight:700}.sz i{font-style:normal;font-size:12px;color:var(--pine2)}
 .sz .on{background:var(--pine);color:#fff}.sz .on svg,.sz .on i{color:#CFE0D3}
 .lab{padding:18px 20px 8px;font-size:13px;font-weight:700;color:var(--pine2)}
-.hs{display:flex;gap:8px;padding:0 20px;overflow:hidden}
+.hs{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}
 .hs button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:#F1F4F1;font-weight:600;font-size:14px}
 .hs button i{font-style:normal;color:var(--pine3);font-weight:500;margin-left:4px}
 .hs .on{background:var(--leaf);box-shadow:inset 0 0 0 1.5px var(--pine)}.hs .on i{color:var(--pine2)}
@@ -99,8 +101,8 @@ button:active{transform:scale(.96)}
 .cr b{font-weight:700;font-size:15px}.cr p{font-size:13px;color:var(--pine2)}
 .cr .r{display:flex;align-items:center;gap:12px}
 .cr .r .d{font-weight:500;font-size:14px}
-.st{display:flex;align-items:center;border-radius:17px;background:#F1F4F1;height:34px}
-.st button{width:32px;height:34px;display:grid;place-items:center}.st span{font-weight:700;font-size:13px;width:12px;text-align:center}
+.st{display:flex;align-items:center;border-radius:20px;background:#F1F4F1;height:40px}
+.st button{width:40px;height:40px;display:grid;place-items:center}.st span{font-weight:700;font-size:13px;width:12px;text-align:center}
 .pick{margin:14px 16px 0}
 .pick .lab{padding:0 4px 8px}
 .ts{display:flex;gap:8px;overflow:hidden}
@@ -145,7 +147,7 @@ document.getElementById('home').innerHTML = `
   <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   <div class="usual"><div class="ph"><img src="${img('flat-white')}" alt=""></div><div><b>Как обычно</b><span>флэт уайт, овсяное</span></div><button>Повторить<span class="p"> · ${R(360)}</span></button></div>
   <div class="chips">${GC.categories.map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div>
-  <div class="list">${['flat-white','americano','espresso'].map(id=>{const p=P[id];return `<div class="it"><div class="ph"><img src="${img(id)}" alt=""></div><div><b>${p.name}</b><p>${p.desc}</p></div><span class="pr">${p.sizes.length>1?'от ':''}${R(from(p))}</span></div>`}).join('')}</div>
+  <div class="list">${['flat-white','americano','espresso'].map(id=>{const p=P[id];return `<div class="it"><div class="ph"><img src="${img(id)}" alt=""></div><div><b>${p.name}</b><p>${p.desc}</p></div><span class="pr">${p.sizes.length>1?'от ':''}${R(from(p))}</span><button class="add">${icon('plus',18,2)}</button></div>`}).join('')}</div>
   <div class="cartpill"><span class="stack">${GC.cart.map(i=>`<span><img src="${img(i.id)}" alt=""></span>`).join('')}</span><span>Корзина</span><span class="d">${R(GC.cartTotal)}</span></div>`;
 
 const c = P.cappuccino;
@@ -168,13 +170,13 @@ document.getElementById('cart').innerHTML = `
   <div class="ct"><h1>Поднос</h1><span>3 напитка</span></div>
   <div class="tray">${GC.cart.map(i=>`<div class="g"><img src="${img(i.id)}" style="height:${H[i.id]}px" alt=""></div>`).join('')}</div>
   <div class="rows">${GC.cart.map(i=>`<div class="cr"><div><b>${i.name}</b><p>${i.opts}</p></div><div class="r"><span class="d">${R(i.price)}</span><div class="st"><button>${icon('minus',14,2)}</button><span>1</span><button>${icon('plus',14,2)}</button></div></div></div>`).join('')}</div>
-  <div class="pick"><div class="lab">Когда заберёте</div><div class="ts">${GC.slots.slice(0,5).map((t,i)=>`<button class="${i===0?'on':''} ${i===2?'x':''}"><b>${t}</b><i>${i===0?'скорее':i===2?'занято':'к '+t}</i></button>`).join('')}</div></div>
+  <div class="pick"><div class="lab">Когда заберёте</div><div class="ts">${GC.slots.slice(0,5).map((t,i)=>`<button class="${i===0?'on':''} ${i===2?'x':''}"><b>${t}</b><i>${i===0?'скорее':i===2?'занято':'+'+GC.slotMin[i]+' мин'}</i></button>`).join('')}</div></div>
   <div class="payline">${icon('wallet',20)}<span><b>Оплата при получении</b> — картой или наличными</span></div>
   <div style="height:100px"></div>
   <div class="order"><span>Заказать к ${GC.nextSlot}</span><span class="d">${R(GC.cartTotal)}</span></div>`;
 
 const h=new URLSearchParams(location.search).get('s')||(location.hash||'#home').slice(1);
-tgChrome({bg: '#D9E6EC', fg:'#17301F'});
+tgChrome({bg: '#D9E6EC', fg:'#17301F', back: h==='card'});
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===h || (h==='card'&&s.id==='home')));
 </script>
 </body>

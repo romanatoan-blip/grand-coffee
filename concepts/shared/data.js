@@ -26,12 +26,15 @@ window.GC = {
   card: { id: "cappuccino", size: "M", milk: "Овсяное", extras: ["Ванильный сироп"], total: 430 },
   usual: { id: "flat-white", line: "Флэт уайт на овсяном", total: 360 },
   cart: [
-    { id: "cappuccino", name: "Капучино", opts: "M · овсяное · ванильный сироп", price: 430, qty: 1 },
-    { id: "iced-latte", name: "Айс латте", opts: "L · обычное молоко", price: 370, qty: 1 },
+    { id: "cappuccino", name: "Капучино", opts: "350 мл · овсяное · ваниль", price: 430, qty: 1 },
+    { id: "iced-latte", name: "Айс латте", opts: "450 мл · обычное молоко", price: 370, qty: 1 },
     { id: "bumble", name: "Бамбл", opts: "350 мл · со льдом", price: 350, qty: 1 },
   ],
   cartTotal: 1150,
   slots: ["8:42", "8:45", "8:50", "8:55", "9:00", "9:05"],
+  now: "8:31",
+  // minutes from now (8:31) for each slot
+  slotMin: [11, 14, 19, 24, 29, 34],
 };
 window.rub = (n) => n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₽";
 window.img = (id) => `../../assets/photos/drinks/${id}.png`;

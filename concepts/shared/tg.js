@@ -1,7 +1,8 @@
 // Simulated Telegram iOS chrome for concept screenshots (status bar + Mini App header).
 // In production Telegram draws this itself; we only set its colour via setHeaderColor.
 // Usage: tgChrome({ bg: '#fff', fg: '#000' }) — inserts fixed 47px status bar + 56px header.
-window.tgChrome = function ({ bg = "#ffffff", fg = "#000000", sub = "мини-приложение" } = {}) {
+window.tgChrome = function ({ bg = "#ffffff", fg = "#000000", sub = "мини-приложение", back = false } = {}) {
+  // back=true simulates Telegram BackButton.show(): header shows "Назад" instead of "Закрыть"
   const el = document.createElement("div");
   el.className = "tg-chrome";
   el.innerHTML = `
@@ -11,7 +12,7 @@ window.tgChrome = function ({ bg = "#ffffff", fg = "#000000", sub = "мини-п
     <svg width="27" height="12" viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.8"/><rect x="24.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg>
   </span></div>
   <div class="tg-head">
-    <span class="tg-close">Закрыть</span>
+    <span class="tg-close">${back ? '<svg width="12" height="20" viewBox="0 0 12 20" style="vertical-align:-4px;margin-right:4px"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад' : "Закрыть"}</span>
     <span class="tg-title"><b>Grand Coffee</b><i>${sub}</i></span>
     <span class="tg-more"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.8" cy="11" r="1.3"/><circle cx="11" cy="11" r="1.3"/><circle cx="15.2" cy="11" r="1.3"/></svg></span>
   </div>`;
