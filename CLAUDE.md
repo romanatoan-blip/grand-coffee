@@ -23,8 +23,10 @@ Telegram Mini App для кофейни Grand Coffee (Москва, Больша
 ## Инструменты
 - Рендер: `python render_drinks.py [ids] --samples 80 --size 800` (venv с bpy 5.3.1, py3.13).
 - Скриншоты концепций: `node concepts/shoot.mjs <concept> [width] [dpr]`.
+- Главная v2: `cd concepts/home-v2 && node shoot.mjs v2-hod 320,360,390,430 [--full]` (проверяет переполнение и ошибки).
+- Выпечка: `python assets/render/render_bakery.py [ids] --samples 80 --size 800 --out DIR` → feather.py.
 - Playwright: глобальный `/opt/node22/lib/node_modules/playwright`, `chromium.launch()` без опций.
 
 ## Карта документов
-BUSINESS · RESEARCH · DRINKIT_ANALYSIS · PRODUCT · USER_FLOWS · ART_DIRECTION ·
+BUSINESS · RESEARCH · VISUAL_RESEARCH · DRINKIT_ANALYSIS · PRODUCT · USER_FLOWS · ART_DIRECTION ·
 DESIGN_REVIEW · DESIGN · ARCHITECTURE · TASKS · PROGRESS · QA_REPORT · docs/TOOLS_AUDIT

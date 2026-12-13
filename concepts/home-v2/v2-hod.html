@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grand Coffee — главная v2 «Ход»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--oat:#F3ECE2;--cream:#FBF7F1;--bean:#2A1D16;--bean2:#6E5C50;--terra:#B4492A;--terra-ink:#7E2F17;--pine:#2F4A35;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--oat);color:var(--bean);font:400 15px/1.35 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:112px;overflow-x:hidden}
+.g{font-family:Geologica,Onest,sans-serif;font-weight:800;font-style:oblique 9deg;letter-spacing:-.035em;line-height:.92}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.i{display:block}
+/* — Как обычно? — typographic stage — */
+.usual{position:relative;padding:22px 20px 0;z-index:0}
+.band{z-index:1}
+.usual .hi{font-size:14px;color:var(--bean2)}
+.usual h1{font-size:clamp(46px,14.5vw,62px);margin-top:6px;color:var(--bean)}
+.usual h1 em{font-style:inherit;color:var(--terra)}
+.band{position:relative;margin-top:22px;background:var(--terra);color:var(--cream);height:236px;overflow:visible}
+.band .cup{position:absolute;right:-10px;bottom:34px;height:min(232px,60vw)}
+.band .who{position:absolute;left:20px;top:22px;max-width:46%}
+.band .who small{display:block;font-size:13px;opacity:.72;margin-top:10px}
+.band .who b{display:block;font-size:20px;font-weight:600;line-height:1.15}
+.band .who span{font-size:15px;opacity:.85}
+.band .sum{position:absolute;left:20px;bottom:22px;font-size:44px;color:var(--cream)}
+.band .rep{position:absolute;right:16px;bottom:-28px;width:72px;height:72px;border-radius:36px;background:var(--bean);color:var(--cream);display:grid;place-items:center;box-shadow:0 0 0 6px var(--oat);transition:transform .16s var(--ease)}
+.band .rep:active{transform:scale(.95)}
+.more{display:flex;gap:8px;padding:38px 20px 0;overflow-x:auto;scrollbar-width:none;padding-right:96px}
+.more::-webkit-scrollbar{display:none}
+.more button{flex:none;height:48px;display:flex;align-items:center;gap:8px;padding:0 14px 0 4px;border-radius:24px;background:var(--cream);font-size:14px}
+.more img{width:40px;height:40px;object-fit:contain}
+.more b{font-weight:600}
+.more span{color:var(--bean2)}
+/* — sections — */
+.sec{margin-top:40px}
+.sec-h{padding:0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sec-h h2{font-size:clamp(25px,7.6vw,32px)}
+.sec-h p{font-size:14px;color:var(--bean2);margin-top:6px}
+.sec-h a{font-size:14px;color:var(--bean2);white-space:nowrap}
+.rail{display:flex;gap:14px;overflow-x:auto;padding:16px 20px 4px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+/* price plaque (Культ Пицца) */
+.pl{white-space:nowrap;display:inline-block;font-family:Geologica,sans-serif;font-weight:800;font-style:oblique 9deg;letter-spacing:-.02em;font-size:16px;padding:5px 9px 4px;background:var(--bean);color:var(--cream);border-radius:8px;line-height:1}
+.pl.hot{background:var(--terra)}
+/* add today: objects on bare oat, no tiles */
+.t{width:120px;text-align:left}
+.t .ph{position:relative;height:120px;border-radius:20px;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.t .ph img{max-width:96px;max-height:84px}
+.t .nm{font-weight:600;font-size:15px;margin-top:8px}
+.t .ph .pl{position:absolute;left:8px;top:8px;font-size:14px}
+.t .nt{font-size:13px;color:var(--bean2)}
+.t .ft{display:flex;align-items:center;gap:8px;margin-top:8px}
+.mini{width:36px;height:36px;border-radius:18px;border:1.5px solid var(--bean);display:grid;place-items:center}
+.cnt{display:flex;align-items:center;height:36px;border-radius:18px;background:var(--terra);color:var(--cream);font-weight:700}
+.cnt button{width:30px;height:36px;display:grid;place-items:center}
+/* like: tall posters */
+.c{width:184px;height:252px;position:relative;border-radius:6px;overflow:hidden;padding:14px}
+.c .nm{font-family:Geologica,sans-serif;font-weight:800;font-style:oblique 9deg;letter-spacing:-.03em;font-size:24px;line-height:.95;max-width:90%}
+.c .nt{font-size:13px;color:var(--bean2);margin-top:6px;max-width:80%}
+.c img{position:absolute;right:-18px;bottom:8px;height:150px}
+.c .ft{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px}
+.c .plus{width:40px;height:40px;border-radius:20px;background:var(--cream);display:grid;place-items:center}
+/* season: pine band, edge to edge */
+.season{margin-top:40px;background:var(--pine);color:var(--cream);padding:24px 0 26px}
+.season .sec-h p{color:rgba(251,247,241,.72)}
+.season .sec-h h2{color:var(--cream)}
+.s{width:150px}
+.s .ph{height:150px;border-radius:75px;background:rgba(251,247,241,.1);display:flex;align-items:flex-end;justify-content:center}
+.s .ph img{height:156px;margin-bottom:-4px}
+.s .nm{font-weight:600;font-size:15px;margin-top:12px;min-height:40px}
+.s .ft{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.s .plus{width:40px;height:40px;border-radius:20px;background:rgba(251,247,241,.14);color:var(--cream);display:grid;place-items:center}
+/* popular: numbered list-cards */
+.p{width:236px;display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:20px;padding:8px 12px 8px 8px}
+.p .n{font-family:Geologica,sans-serif;font-weight:800;font-style:oblique 9deg;font-size:28px;color:var(--terra);width:22px;text-align:center}
+.p img{height:72px;width:60px;object-fit:contain}
+.p .nm{font-weight:600;font-size:15px}
+.p .pr{font-size:14px;color:var(--bean2)}
+.p .plus{margin-left:auto;width:40px;height:40px;border-radius:20px;background:var(--oat);display:grid;place-items:center;flex:none}
+/* cart */
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:60px;border-radius:16px;background:var(--bean);color:var(--cream);display:flex;align-items:center;padding:0 8px 0 16px;gap:12px;box-shadow:0 12px 30px rgba(42,29,22,.28)}
+.bar .lb{flex:1;font-weight:600;font-size:16px}
+.bar .lb i{font-style:normal;font-weight:400;opacity:.7;font-size:14px;margin-left:6px}
+.bar .go{height:44px;padding:0 16px;border-radius:12px;background:var(--terra);font-weight:700;display:flex;align-items:center;gap:4px;font-family:Geologica,sans-serif;font-style:oblique 9deg;font-size:18px}
+</style></head><body>
+<main id="app"></main>
+<script src="../shared/tg.js"></script><script src="../shared/icons.js"></script><script src="data.js"></script>
+<script>
+tgChrome({ bg: "#F3ECE2", fg: "#2A1D16" });
+const u = H.usual[0], ic = (n, s = 22, w = 2) => icon(n, s, w);
+const plus = () => `<button class="plus" aria-label="Добавить">${ic("plus", 20, 2.2)}</button>`;
+app.innerHTML = `
+<section class="usual" aria-label="Как обычно">
+  <div class="hi">Доброе утро, ${H.guest}</div>
+  <h1 class="g">Как<br><em>обычно?</em></h1>
+</section>
+<div class="band">
+  <div class="who"><b>${u.name}</b><span>${u.opts}</span><small>${u.times}-й раз с октября</small></div>
+  <img class="cup" src="${T(u.id)}" alt="">
+  <div class="sum g">${rub(u.price)}</div>
+  <button class="rep" aria-label="Повторить заказ за ${rub(u.price)}">${ic("repeat", 30, 2.2)}</button>
+</div>
+<div class="more" aria-label="Другие обычные заказы">${H.usual.slice(1).map(o => `<button><img src="${T(o.id)}" alt=""><b>${o.name}</b><span>${rub(o.price)}</span></button>`).join("")}</div>
+
+<section class="sec"><div class="sec-h"><div><h2 class="g">Добавить сегодня?</h2><p>Круассаны из печи в 7:40</p></div></div>
+<div class="rail">${H.today.map(t => `<article class="t"><div class="ph"><img src="${T(t.id)}" alt=""><span class="pl${t.qty ? " hot" : ""}">${rub(t.price)}</span></div><div class="nm">${t.name}</div><div class="ft">${t.qty ? `<div class="cnt"><button aria-label="Убрать">${ic("minus", 16, 2.4)}</button>${t.qty}<button aria-label="Ещё">${ic("plus", 16, 2.4)}</button></div>` : `<button class="mini" aria-label="Добавить">${ic("plus", 18, 2.2)}</button>`}</div></article>`).join("")}</div></section>
+
+<section class="sec"><div class="sec-h"><div><h2 class="g">Вам может<br>понравиться</h2></div></div>
+<div class="rail">${H.like.map(c => `<article class="c" style="background:${c.tint}"><div class="nm">${c.name}</div><div class="nt">${c.note}</div><img src="${T(c.id)}" alt=""><div class="ft"><span class="pl">${rub(c.price)}</span>${plus()}</div></article>`).join("")}</div></section>
+
+<section class="season"><div class="sec-h"><div><h2 class="g">${H.season.title}</h2><p>${H.season.line}</p></div></div>
+<div class="rail">${H.season.items.map(s => `<article class="s"><div class="ph"><img src="${T(s.id)}" alt=""></div><div class="nm">${s.name}</div><div class="ft"><span class="pl hot">${rub(s.price)}</span>${plus()}</div></article>`).join("")}</div></section>
+
+<section class="sec"><div class="sec-h"><h2 class="g">Популярное</h2><a>Всё меню</a></div>
+<div class="rail">${H.popular.map((p, k) => `<article class="p"><span class="n">${k + 1}</span><img src="${T(p.id)}" alt=""><div><div class="nm">${p.name}</div><div class="pr">${p.from ? "от " : ""}${rub(p.price)}</div></div>${plus()}</article>`).join("")}</div></section>
+
+<nav class="bar"><div class="lb">Корзина<i>1 позиция</i></div><button class="go">${rub(H.cart.total)} ${ic("chev", 18, 2.4)}</button></nav>`;
+</script></body></html>

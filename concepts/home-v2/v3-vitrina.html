@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grand Coffee — главная v3 «Тихая витрина»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<style>
+:root{--oat:#F3ECE2;--cream:#FBF7F1;--bean:#2A1D16;--bean2:#76655A;--terra:#B4492A;--pine:#2F4A35;--line:rgba(42,29,22,.08);--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--bean);font:400 15px/1.35 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:104px;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.i{display:block}
+.top{padding:14px 20px 0}
+.top .hi{font-size:15px;color:var(--bean2)}
+.top h1{font-size:30px;font-weight:700;letter-spacing:-.025em;margin-top:2px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:14px 20px 4px;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+/* usual swipe */
+.u{width:min(78vw,312px);height:360px;border-radius:28px;position:relative;overflow:hidden;padding:18px}
+.u .cnt{font-size:13px;color:var(--bean2)}
+.u .nm{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.u .op{font-size:15px;color:var(--bean2)}
+.u img{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;height:196px}
+.u .cta{position:absolute;left:12px;right:12px;bottom:12px;height:52px;border-radius:16px;background:var(--terra);color:var(--cream);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s var(--ease)}
+.u .cta:active{transform:scale(.97)}
+.u .edit{position:absolute;right:14px;top:14px;height:32px;padding:0 12px;border-radius:16px;background:rgba(251,247,241,.7);font-size:13px;font-weight:500;display:flex;align-items:center}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(42,29,22,.18)}
+.dots i.on{width:18px;background:var(--bean)}
+.sec{margin-top:30px}
+.sec-h{padding:0 20px;display:flex;align-items:baseline;justify-content:space-between}
+.sec-h h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.sec-h p{font-size:14px;color:var(--bean2);margin-top:2px}
+.sec-h a{font-size:15px;color:var(--terra);font-weight:500}
+/* tiles */
+.k{width:160px}
+.k .ph{height:200px;border-radius:22px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.k .ph img{max-height:160px;max-width:136px}
+.k .ph .tag{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:10px;background:var(--cream)}
+.k .add{position:absolute;right:8px;bottom:8px;height:40px;min-width:40px;border-radius:20px;background:var(--cream);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(42,29,22,.08)}
+.k .add.on{background:var(--terra);color:var(--cream);padding:0 2px;font-weight:700}
+.k .add.on button{width:34px;height:40px;display:grid;place-items:center}
+.k .nm{font-weight:600;font-size:15px;margin-top:10px}
+.k .pr{font-size:15px;color:var(--bean2);margin-top:1px}
+.k.sm{width:124px}
+.k.sm .ph{height:132px}
+.k.sm .ph img{max-height:104px;max-width:100px}
+.season{margin:30px 12px 0;background:var(--oat);border-radius:28px;padding:20px 0 18px}
+.season .sec-h{padding:0 18px}
+.season .rail{padding-left:18px;scroll-padding-inline:18px}
+.season .k .ph{background:var(--cream)}
+.bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:56px;border-radius:18px;background:var(--terra);color:var(--cream);display:flex;align-items:center;padding:0 18px;gap:10px;box-shadow:0 10px 28px rgba(180,73,42,.35);font-weight:600;font-size:16px}
+.bar .n{width:26px;height:26px;border-radius:13px;background:rgba(251,247,241,.22);display:grid;place-items:center;font-size:14px}
+.bar .lb{flex:1}
+</style></head><body>
+<main id="app"></main>
+<script src="../shared/tg.js"></script><script src="../shared/icons.js"></script><script src="data.js"></script>
+<script>
+tgChrome({ bg: "#FBF7F1", fg: "#2A1D16" });
+const ic = (n, s = 22, w = 2) => icon(n, s, w);
+const add = (q) => q ? `<div class="add on"><button aria-label="Убрать">${ic("minus", 16, 2.4)}</button>${q}<button aria-label="Ещё">${ic("plus", 16, 2.4)}</button></div>` : `<button class="add" aria-label="Добавить">${ic("plus", 20, 2.2)}</button>`;
+const tile = (x, cls = "", bg = "var(--oat)") => `<article class="k ${cls}"><div class="ph" style="background:${x.tint || bg}">${x.tag ? `<span class="tag">${x.tag}</span>` : ""}<img src="${T(x.id)}" alt="">${add(x.qty)}</div><div class="nm">${x.name}</div><div class="pr">${x.from ? "от " : ""}${rub(x.price)}</div></article>`;
+app.innerHTML = `
+<header class="top"><div class="hi">Доброе утро, ${H.guest}</div><h1>Как обычно?</h1></header>
+<div class="rail">${H.usual.map(u => `<article class="u" style="background:${u.tint}"><div class="cnt">Брали ${u.times} раз</div><div class="nm">${u.name}</div><div class="op">${u.opts}</div><span class="edit">Изменить</span><img src="${T(u.id)}" alt=""><button class="cta">${ic("repeat", 20, 2.2)} Повторить · ${rub(u.price)}</button></article>`).join("")}</div>
+<div class="dots"><i class="on"></i><i></i><i></i></div>
+<section class="sec"><div class="sec-h"><div><h2>Добавить сегодня?</h2><p>К флэт уайту</p></div></div>
+<div class="rail">${H.today.map(t => tile(t, "sm")).join("")}</div></section>
+<section class="sec"><div class="sec-h"><div><h2>Вам может понравиться</h2></div></div>
+<div class="rail">${H.like.map(c => tile(c)).join("")}</div></section>
+<section class="season"><div class="sec-h"><div><h2>${H.season.title}</h2><p>${H.season.line}</p></div></div>
+<div class="rail">${H.season.items.map(s => tile({ ...s, tint: null }, "", "var(--cream)")).join("")}</div></section>
+<section class="sec"><div class="sec-h"><h2>Популярное</h2><a>Меню</a></div>
+<div class="rail">${H.popular.map(p => tile(p, "sm")).join("")}</div></section>
+<nav class="bar"><span class="n">${H.cart.count}</span><span class="lb">Корзина</span><span>${rub(H.cart.total)}</span></nav>`;
+</script></body></html>
